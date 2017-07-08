@@ -2,4 +2,8 @@
 Task Runner is a simple Windows command line tool to execute several tasks controlled by XML config files, such as deleting files, deleting registry entries, write logfile entries or execute programs.
 
 ## Table of contents
-
+* [Purpose of TaskRunner](./Purpose)
+* [Prerequisites to use or develop TaskRunner](./Prerequisites)
+* [How to Use TaskRunner](./Usage)
+* [Possible Tasks of TaskRunner](./Possible-Tasks)
+* [ToDo & Considerations about the further development](./ToDo-&-Considerations)

@@ -5,5 +5,5 @@ Task Runner is a simple Windows command line tool to execute several tasks contr
 * [Purpose of TaskRunner](./Purpose)
 * [Prerequisites to use or develop TaskRunner](./Prerequisites)
 * [How to Use TaskRunner](./Usage)
-* [Possible Tasks of TaskRunner](./Possible-Tasks-&-Configuration)
+* [Possible Tasks of TaskRunner and Configuration](./Possible-Tasks-&-Configuration)
 * [ToDo & Considerations about the further development](./ToDo-&-Considerations)

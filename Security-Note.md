@@ -1,4 +1,4 @@
-One of the advantages of TaskRunner is that you don't have to use the Windows Task Scheduler or the Local Group Policy Editor anymore after you defined a task of TaskRunner once at the mentioned places.
+One of the advantages of TaskRunner is that you don't have to use the Windows Task Scheduler or the Local Group Policy Editor anymore after you have defined a task of TaskRunner once at the mentioned tools.
 
 However, this is also a possible threat. If you have placed the configuration files in a unrestricted folder of the system, everyone can alter the configuration without elevated rights. The configuration could be changed to damage the system or to delete important files.
 

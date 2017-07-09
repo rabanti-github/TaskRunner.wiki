@@ -10,11 +10,11 @@ The <code>name</code> attribute is an informal name of the task. The value can b
 The <code>&lt;items&gt;</code> tag contains all sub tasks. See the documentation of the particular task types for further information.
 
 # Task Types
-The following task types are defined so far
+The following task types (sub tasks) are defined so far
 
 ## DeleteFileTask
 
-The tasks deletes one or several files. There are no additional options. At the moment, no wildcards are allowed.
+The task deletes one or several files. There are no additional options. At the moment, no wildcards are allowed.
 
 ### Elements of configuration
 

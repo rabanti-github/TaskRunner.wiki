@@ -21,4 +21,4 @@ No further options are necessary
 
 <code>-h | --halt</code>:   The task runner stops after an error, othewise all sub-tasks are executed until the end of the configuration
 
-<code>-l | --log</code>:    Enables logging. After the flag a valid path (absolute or relative) to a logfile must be defined 
+<code>-l | --log</code>:    Enables logging. After the flag, a valid path (absolute or relative) to a logfile must be defined. TaskRunner will create a new file if the file does not exist.

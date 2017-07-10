@@ -24,13 +24,13 @@ The execution code of a sub task reveals more information about the execution th
 | 2 | Success | The value of the registry key was deleted |
 | 1000 | Error | The value of the registry key could not be deleted due to an unknown reason |
 | 1001 | Error | The hive of the registry key was not defined |
-| 1002 | Error | The value of the registry key cwas not defined |
+| 1002 | Error | The value of the registry key was not defined |
 | 1003 | Error | A unknonw hive was specified |
 
 ## StartProgramTask
 | Code | Status | Description |
 | ---- |:------ |:-----------|
-| 1| Success | The was executed sucessfully |
+| 1| Success | The program was executed sucessfully |
 | 1000 | Error | The program could not be executed due to an unknown reason |
 | 1001 | Error | An unknown error occurred during the asynchronous execution of the program |
 

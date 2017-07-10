@@ -121,6 +121,11 @@ Writes a defined text with the time stamp of the execution time into the defined
 
 The main tag (element in the <code>&lt;items&gt;</code> tag) of the this task type is <code>&lt;writeLogItem&gt;</code>.
 
+The tag contains an additional / optional <code>createFolders</code> attribute. Valid values are:
+* `true` (TaskRunner will additionally create the folder structure to the logfile, if not existing)
+* `false` (TaskRunner will only try to create a non-existing logfile)
+* <i>none</i> (If the attribute is missing, the same behavior like `false` applies)
+
 The <code>name</code> attribute is an informal name of the sub task. The value can be defined freely.
 
 The tag <code>&lt;mainValue&gt;</code> contains the logfile where a value must be appended.
@@ -137,7 +142,7 @@ The tag <code>&lt;arguments&gt;</code> contains two entries as <code>&lt;argumen
 <?xml version="1.0" encoding="utf-8"?>
 <task xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="WriteLog" name="Demo-Task">
   <items>
-    <writeLogItem name="Write-Log-Task_1">
+    <writeLogItem name="Write-Log-Task_1" createFolders="true">
       <mainValue>C:\temp\logs\logfile.log</mainValue>
       <description>This is sub-task 1</description>
       <arguments>
@@ -146,7 +151,7 @@ The tag <code>&lt;arguments&gt;</code> contains two entries as <code>&lt;argumen
 *********************************************</argument>
       </arguments>
     </writeLogItem>
-    <writeLogItem name="Write-Log-Task_2">
+    <writeLogItem name="Write-Log-Task_2" createFolders="true">
       <mainValue>C:\temp\logs\logfile.log</mainValue>
       <description>This is sub-task 2</description>
       <arguments>
@@ -155,7 +160,7 @@ The tag <code>&lt;arguments&gt;</code> contains two entries as <code>&lt;argumen
 *********************************************</argument>
       </arguments>
     </writeLogItem>
-    <writeLogItem name="Write-Log-Task_3">
+    <writeLogItem name="Write-Log-Task_3" createFolders="true">
       <mainValue>C:\temp\logs\logfile.log</mainValue>
       <description>This is sub-task 3</description>
       <arguments>

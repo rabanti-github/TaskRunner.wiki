@@ -77,3 +77,39 @@ Value | Description
 06 | Console output, no logging and halt on errors
 07 | Console output, logging and no halt on errors
 08 | Console output, logging and halt on errors
+
+
+## Example configuration
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<task xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" enabled="true" type="StartProgram" name="Demo-Task">
+  <items>
+    <startProgramItem enabled="true" name="Start-Program-Task_1" runAsynchronous="true">
+      <mainValue>C:\temp\apps\app1.exe</mainValue>
+      <description>This is sub-task 1</description>
+      <arguments>
+        <argument>ARG1</argument>
+        <argument>ARG2</argument>
+      </arguments>
+    </startProgramItem>
+    <startProgramItem enabled="true" name="Start-Program-Task_2" runAsynchronous="true">
+      <mainValue>C:\temp\apps\app2.exe</mainValue>
+      <description>This is sub-task 2</description>
+      <arguments>
+        <argument>ARG1</argument>
+        <argument>ARG2</argument>
+      </arguments>
+    </startProgramItem>
+    <startProgramItem enabled="true" name="Start-Program-Task_3" runAsynchronous="true">
+      <mainValue>C:\temp\apps\app3.exe</mainValue>
+      <description>This is sub-task 3</description>
+      <arguments>
+        <argument>ARG1</argument>
+        <argument>ARG2</argument>
+      </arguments>
+    </startProgramItem>
+  </items>
+  <description>This is a demo Task with several sub-tasks of the type StartProgram</description>
+</task>
+```

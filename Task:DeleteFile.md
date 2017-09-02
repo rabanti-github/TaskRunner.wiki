@@ -57,7 +57,7 @@ Following Status Codes are defined for the Status (byte 3 of the Execution Code)
 Value | Description
 --- | ---
 xx&#124;01&#124;01&#124;01 | The file was deleted successfully
-xx&#124;01&#124;01&#124;02 | The file dies not exist. Nothing to do
+xx&#124;01&#124;01&#124;02 | The file does not exist. Nothing to do
 xx&#124;01&#124;02&#124;01 | The file could not be deleted due to an unknown reason
 xx&#124;01&#124;02&#124;02 | No file to delete was defined
 

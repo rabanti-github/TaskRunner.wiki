@@ -8,7 +8,7 @@ Writes a defined text with the time stamp of the execution time into the defined
 
 ## Tags
 
-The following specific tags are defined (see also demo files)
+The following specific tags are defined (see also the demo files or the example configuration)
 
 ***
 
@@ -23,7 +23,7 @@ Value | Description
 &lt;writeLogItem&gt; | Main tag of a Sub-Task within the &lt;items&gt; tag.
 &lt;mainValue&gt; | Defines filename and path of the logfile.
 &lt;header&gt; | Tag to describe a header of a logfile. The particular fields are divided by tabs (\t).
-&lt;argument&gt; | Each &lt;argument&gt; tag within the &lt;arguments&gt; tag contains one filed of the log entry. No tabs are required.
+&lt;argument&gt; | Each &lt;argument&gt; tag within the &lt;arguments&gt; tag contains one filed of the log entry. No tabs are required. If the argumentIsParamName attribute is set to true, each argument is a global parameter name instead of the actual value. In this case, the value will be resolved at runtime
 
 
 ## Attributes
@@ -38,7 +38,9 @@ Value | Description
 name [1] | The first name attribute is a informal identifier for the Task. It is part of the &lt;task&gt; tag (root tag) and mandatory.
 type | The type attribute is a the identifier for the Task type. It is part of the &lt;task&gt; tag (root tag) and mandatory. For this Task-Type the valid value is 'WriteLog'.
 name [2] | The second name attribute is a informal identifier for the Sub-Task. It is part of the &lt;writeLogItem&gt; tag and mandatory. 
+useParam | The useParam attribute indicates whether a global parameter is used instead of the main value of the config file. In this case, the &lt;mainValue&gt; tag contains the parameter name and not the actual value. It is part of the &lt;writeLogItem&gt; tag and mandatory. Valid values are 'true' and 'false' (default).
 createFolders | Indicates whether a missing folder structure will be created when writing a log entry to a new file. Valid values are 'true' and 'false'. The attribute is part of the &lt;writeLogItem&gt; tag and is optional.
+argumentIsParamName | Indicates whether the arguments are the parameter names (of global parameters) and not the actual values. Valid values of the parameter are 'true' and 'false'. The attribute is part of the &lt;writeLogItem&gt; tag and is optional.
 
 
 ## Status Codes
@@ -64,6 +66,7 @@ xx&#124;04&#124;02&#124;01 | The logfile entry could not be written due to an un
 xx&#124;04&#124;02&#124;02 | Logfile could not be created or opened
 xx&#124;04&#124;02&#124;03 | The directory of the logfile could not be created
 xx&#124;04&#124;02&#124;04 | No logfile was defined
+xx&#124;04&#124;02&#124;05 | The parameter is not defined
 
 The Execution Mode (byte 1 of the Execution Code, above indicated as xx) is the type of the task execution. The following modes are defined:
 
@@ -86,7 +89,7 @@ Value | Description
 <?xml version="1.0" encoding="utf-8"?>
 <task xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" enabled="true" type="WriteLog" name="Demo-Task">
   <items>
-    <writeLogItem enabled="true" name="Write-Log-Task_1" createFolders="true">
+    <writeLogItem enabled="true" useParam="false" name="Write-Log-Task_1" createFolders="true" argumentIsParamName="false">
       <mainValue>C:\temp\logs\logfile.log</mainValue>
       <description>This is sub-task 1</description>
       <arguments>
@@ -97,7 +100,7 @@ Value | Description
       <header>Date	HeaderValue1	HeaderValue2
 *********************************************</header>
     </writeLogItem>
-    <writeLogItem enabled="true" name="Write-Log-Task_2" createFolders="true">
+    <writeLogItem enabled="true" useParam="false" name="Write-Log-Task_2" createFolders="true" argumentIsParamName="false">
       <mainValue>C:\temp\logs\logfile.log</mainValue>
       <description>This is sub-task 2</description>
       <arguments>
@@ -108,13 +111,13 @@ Value | Description
       <header>Date	HeaderValue1	HeaderValue2
 *********************************************</header>
     </writeLogItem>
-    <writeLogItem enabled="true" name="Write-Log-Task_3" createFolders="true">
-      <mainValue>C:\temp\logs\logfile.log</mainValue>
-      <description>This is sub-task 3</description>
+    <writeLogItem enabled="true" useParam="true" name="Write-Log-Task_3" createFolders="true" argumentIsParamName="true">
+      <mainValue>PARAM_NAME_1</mainValue>
+      <description>This is sub-task 3. The arguments are the names of global parameters and not the actual values to write. This Sub-Tasks uses a value of a global Parameter (passed as flag -p|--param) with the parameter name PARAM_NAME_1</description>
       <arguments>
-        <argument>Text token to write 1</argument>
-        <argument>Text token to write 2</argument>
-        <argument>Text token to write 3</argument>
+        <argument>PARAM_NAME_2</argument>
+        <argument>PARAM_NAME_3</argument>
+        <argument>PARAM_NAME_4</argument>
       </arguments>
       <header>Date	HeaderValue1	HeaderValue2
 *********************************************</header>

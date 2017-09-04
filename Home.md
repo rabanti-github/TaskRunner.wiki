@@ -14,3 +14,5 @@ Task Runner is a simple Windows command line tool to execute several tasks contr
 * [DeleteRegKey Task](./Task:DeleteRegKey)
 * [StartProgram Task](./Task:StartProgram)
 * [WriteLog Task](./Task:WriteLog)
+* [KillProcess Task](./Task:KillProcess)
+* [Meta Task](./Task:MetaTask)

@@ -8,7 +8,7 @@ The tasks deletes one or several files. There are no additional options. At the 
 
 ## Tags
 
-The following specific tags are defined (see also demo files)
+The following specific tags are defined (see also the demo files or the example configuration)
 
 ***
 
@@ -36,6 +36,7 @@ Value | Description
 name [1] | The first name attribute is a informal identifier for the Task. It is part of the &lt;task&gt; tag (root tag) and mandatory.
 type | The type attribute is a the identifier for the Task type. It is part of the &lt;task&gt; tag (root tag) and mandatory. For this Task-Type the valid value is 'DeleteFile'.
 name [2] | The second name attribute is a informal identifier for the Sub-Task. It is part of the &lt;deleteFileItem&gt; tag and mandatory. 
+useParam | The useParam attribute indicates whether a global parameter is used instead of the main value of the config file. In this case, the &lt;mainValue&gt; tag contains the parameter name and not the actual value. It is part of the &lt;deleteFileItem&gt; tag and mandatory. Valid values are 'true' and 'false' (default).
 
 
 ## Status Codes
@@ -82,20 +83,17 @@ Value | Description
 <?xml version="1.0" encoding="utf-8"?>
 <task xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" enabled="true" type="DeleteFile" name="Demo-Task">
   <items>
-    <deleteFileItem enabled="true" name="Delete-File-Task_1">
+    <deleteFileItem enabled="true" useParam="false" name="Delete-File-Task_1">
       <mainValue>C:\temp\filesToDelete\file1.txt</mainValue>
       <description>This is sub-task 1</description>
-      <arguments />
     </deleteFileItem>
-    <deleteFileItem enabled="true" name="Delete-File-Task_2">
+    <deleteFileItem enabled="true" useParam="false" name="Delete-File-Task_2">
       <mainValue>C:\temp\filesToDelete\file2.txt</mainValue>
       <description>This is sub-task 2</description>
-      <arguments />
     </deleteFileItem>
-    <deleteFileItem enabled="true" name="Delete-File-Task_3">
-      <mainValue>C:\temp\filesToDelete\file3.txt</mainValue>
-      <description>This is sub-task 3</description>
-      <arguments />
+    <deleteFileItem enabled="true" useParam="true" name="Delete-File-Task_3">
+      <mainValue>PARAM_NAME_1</mainValue>
+      <description>This is sub-task 3. This Sub-Tasks uses a value of a global Parameter (passed as flag -p|--param) with the parameter name PARAM_NAME_1</description>
     </deleteFileItem>
   </items>
   <description>This is a demo Task with several sub-tasks of the type DeleteFile</description>

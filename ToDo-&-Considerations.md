@@ -6,6 +6,7 @@
 * <strike>Option to read multiple configurations or to combine several configurations into a configuration collection</strike>
 * Conditions to run sub tasks (e.g. Status of sub task 1 triggers sub task 2 if true)
 * Add an order attribute in the elements of the items tag
-* add an optional identifier attribute in the argument tag 
+* Add an optional identifier attribute in the argument tag
+* Add flags to open regedit / gpedit.msc / task manager / task scheduler
 
 **Suggestions are highly welcome**

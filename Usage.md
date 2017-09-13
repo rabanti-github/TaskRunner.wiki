@@ -21,7 +21,7 @@ Syntax: <code>-p|--param:<i>&lt;data type&gt;</i>:<i>&lt;param name&gt;</i>:<i>&
 The parameter flag contains 3 or 4 parts, delimited by colons:
 * 1: <b>Flag Identifier</b> (-p or --param)
 * 2: (Optional) <b>Data Type</b>. Valid values are '<code>s</code>' for string, '<code>b</code>' for boolean and '<code>n</code>' for number (double). If this part is omitted, the value will be handled as string
-* 3: <b>Parameter Name</b> (unique string, without spaces or colons)
+* 3: <b>Parameter Name</b> (unique alphanumeric string [0-9, a-z, A-Z, _], without spaces or colons)
 * 4: <b>Parameter Value</b> (The value will be parsed to boolean or double in case of the data types '<code>b</code>' or '<code>n</code>')
 
 ## Examples:

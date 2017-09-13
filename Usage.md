@@ -16,7 +16,7 @@ Path to the configuration: A relative or absolute path to the configuration as X
 # Parameter Handling
 The flag <code>-p</code> or <code>--param</code> delivers a temporary parameter to the TaskRunner. The parameter is only valid during the execution of the loaded task.
 
-Syntax: <code>-p|--param:<i>&lt;data type&gt</i>:<i>&lt;param name&gt;</i>:<i>&lt;param value&gt;</i></code>
+Syntax: <code>-p|--param:<i>&lt;data type&gt;</i>:<i>&lt;param name&gt;</i>:<i>&lt;param value&gt;</i></code>
 
 The parameter flag contains 3 or 4 parts, delimited by colons:
 * 1: <b>Flag Identifier</b> (-p or --param)
